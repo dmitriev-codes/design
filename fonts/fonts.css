@@ -1,5 +1,22 @@
 /* handjet: всё, что напечатано на чеке и на клавишах
-   golos text: мелкие подписи и ссылки */
+   golos text: мелкие подписи и ссылки
+   kassa zero: один глиф, подменяет ноль у handjet (у родного ноль с точкой и в мелком кегле читается как 8) */
+
+@font-face {
+  font-family: 'Kassa Zero';
+  font-weight: 500;
+  font-display: swap;
+  src: url('kassa-zero-500.woff2') format('woff2');
+  unicode-range: U+0030;
+}
+
+@font-face {
+  font-family: 'Kassa Zero';
+  font-weight: 700;
+  font-display: swap;
+  src: url('kassa-zero-700.woff2') format('woff2');
+  unicode-range: U+0030;
+}
 
 @font-face {
   font-family: 'Handjet';
