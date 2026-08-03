@@ -1,4 +1,5 @@
-/* значения сняты с макета 1440x900 */
+/* значения сняты с макетов: компьютер 1440x900 и телефон 390x844.
+   между ними макетов нет, граница 720px условная */
 
 :root {
   /* поле, на котором лежит чек */
@@ -69,6 +70,49 @@
   --print-head: 1.5s steps(26);
   --print-step: .22s steps(3);
   --feed: .42s steps(7);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --paper-shadow: drop-shadow(0 10px 14px rgba(0, 0, 0, .28));
+
+    --side: 16px;
+
+    --tape-width: 366px;
+    --tape-pad: 22px;
+    --tape-row: 500 22px/26px var(--font-receipt);
+    --tape-title: 700 24px/28px var(--font-receipt);
+    --tape-text: 500 22px/25px var(--font-receipt);
+    --tape-company: 700 30px/32px var(--font-receipt);
+    --tape-total: 700 32px/37px var(--font-receipt);
+    --tape-name: 700 28px/31px var(--font-receipt);
+    --tape-link: 500 24px/28px var(--font-receipt);
+    --tape-contact: 700 28px/32px var(--font-receipt);
+    --wordmark: 500 118px/105px var(--font-receipt);
+    --wordmark-small: 500 73px/65px var(--font-receipt);
+    --item-number: 26px;
+    --qr: 132px;
+    --qr-gap: 16px;
+
+    --display-xl: 500 40px/38px var(--font-receipt);
+    --display-l: 500 36px/34px var(--font-receipt);
+    --display-m: 500 31px/29px var(--font-receipt);
+    --display-s: 500 27px/25px var(--font-receipt);
+    --display-source: 400 15px/23px var(--font-text);
+    --display-gap: 12px;
+    --status: 500 24px/28px var(--font-receipt);
+    --next-font: 700 26px/32px var(--font-receipt);
+    --next-height: 48px;
+
+    --key-height: 54px;
+    --key-font: 700 21px/20px var(--font-receipt);
+    --key-pad: 10px;
+    --key-gap: 8px;
+    --nav-key-font: 700 20px/20px var(--font-receipt);
+    --nav-key-pad: 6px;
+    --link-font: 400 15px/24px var(--font-text);
+    --link-gap: 20px;
+  }
 }
 
 /* другие цвета поля */
