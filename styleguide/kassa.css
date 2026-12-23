@@ -1,0 +1,458 @@
+/* детали кассы. размеры лежат в tokens/tokens.css */
+
+.kassa {
+  background: var(--field);
+  color: var(--on);
+  font-family: var(--font-text);
+}
+
+/* фокус с клавиатуры: на поле цветом текста, на чеке чёрным */
+.kassa :focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 3px;
+}
+
+.kassa .tape :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* табло: одна строка за раз, кегль подбирается по длине строки */
+
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--display-gap);
+}
+
+.display-line {
+  margin: 0;
+  font: var(--display-xl);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display-line.l { font: var(--display-l); }
+.display-line.m { font: var(--display-m); }
+.display-line.s { font: var(--display-s); }
+
+/* на экране «опыт» табло ниже, поэтому строки мельче */
+.display.low .display-line { font: 500 80px/74px var(--font-receipt); }
+.display.low .display-line.l { font: 500 66px/61px var(--font-receipt); }
+.display.low .display-line.m { font: 500 52px/48px var(--font-receipt); }
+.display.low .display-line.s { font: 500 42px/39px var(--font-receipt); }
+
+.display-source {
+  font: var(--display-source);
+}
+
+/* строка под табло: счётчик слева, «дальше» справа */
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--on);
+  font: var(--status);
+  text-transform: uppercase;
+}
+
+.next {
+  height: var(--next-height);
+  padding: 0 0 0 24px;
+  border: 0;
+  background: none;
+  color: var(--on);
+  font: var(--next-font);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+/* клавиши */
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--key-gap);
+  align-items: start;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--key-height);
+  box-sizing: border-box;
+  padding: 0 var(--key-pad);
+  border: 0;
+  border-bottom: 6px solid var(--key-edge);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--key-font);
+  text-transform: uppercase;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* нажатая клавиша уходит вниз на ход, ребро становится тоньше */
+.key:active,
+.key.on {
+  transform: translateY(var(--key-travel));
+  height: calc(var(--key-height) - var(--key-travel));
+  border-bottom-width: 2px;
+}
+
+.key.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--ink);
+}
+
+/* «оторвать»: без заливки, чтобы не спорила с разделами */
+.key.cut {
+  background: none;
+  color: var(--on);
+  border: 2px solid var(--on);
+}
+
+.key.cut:active {
+  transform: translateY(2px);
+  height: var(--key-height);
+}
+
+/* список клавиш в столбик, справа мелкая подпись */
+.keys.list {
+  --key-height: 54px;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.key small {
+  font: 500 22px/24px var(--font-receipt);
+}
+
+/* пока печатается pdf, клавиши не нажимаются */
+.keys.wait .key {
+  opacity: .5;
+}
+
+/* разделы на внутренних экранах */
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-key {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-key-height);
+  box-sizing: border-box;
+  padding: 0 var(--nav-key-pad);
+  border: 2px solid var(--on);
+  color: var(--on);
+  font: var(--nav-key-font);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-key.on {
+  background: var(--on);
+  color: var(--field);
+}
+
+.links {
+  display: flex;
+  gap: var(--link-gap);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  color: var(--on);
+  font: var(--link-font);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* щель принтера, из неё выходит лента */
+
+.slot {
+  height: 20px;
+  border-radius: 10px;
+  background: var(--ink);
+}
+
+/* лента */
+
+.tape {
+  display: flex;
+  flex-direction: column;
+  width: var(--tape-width);
+  color: var(--ink);
+  text-transform: uppercase;
+  filter: var(--paper-shadow);
+}
+
+.tape-paper {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.tape a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* зубцы по краю: один зубец повторяется целое число раз */
+.teeth {
+  flex: none;
+  height: var(--tooth-height);
+  background: url('../img/tooth.svg') 0 0 / var(--tooth-width) var(--tooth-height) round;
+}
+
+.teeth.down {
+  transform: scaleY(-1);
+}
+
+/* кусок ленты выезжает сверху вниз */
+
+.piece {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: print var(--print) both;
+}
+
+.piece > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--tape-pad);
+  overflow: hidden;
+}
+
+.piece.head { animation: print var(--print-head) both; }
+.piece.step { animation: print var(--print-step) both; }
+
+@keyframes print {
+  from { grid-template-rows: 0fr; }
+}
+
+/* вся лента сдвигается, когда сверху приходит новый кусок */
+.tape.feed {
+  animation: feed var(--feed) both;
+}
+
+@keyframes feed {
+  from { transform: translateY(-56px); }
+}
+
+/* строки чека */
+
+.wordmark {
+  margin: 0;
+  padding-top: var(--wordmark-top);
+  font: var(--wordmark);
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: none;
+}
+
+/* на внутренних экранах шапка чека меньше */
+.wordmark.small {
+  padding-top: var(--wordmark-small-top);
+  font: var(--wordmark-small);
+}
+
+.name {
+  font: var(--tape-name);
+  text-align: center;
+}
+
+.role {
+  font: var(--tape-text);
+  text-align: center;
+}
+
+.rule {
+  height: 0;
+  margin: 10px 0;
+  border-top: var(--rule);
+}
+
+/* двойная черта закрывает блок */
+.rule.double {
+  height: 4px;
+  margin: 14px 0 10px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  font: var(--tape-row);
+}
+
+.row > :nth-child(2) {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row.title,
+.row.head {
+  font: var(--tape-title);
+}
+
+/* первая строка нового куска ленты */
+.row.head {
+  margin-top: 4px;
+}
+
+.row.total {
+  font: var(--tape-total);
+}
+
+.row.label {
+  font-weight: 700;
+}
+
+.row.label + .text,
+.row.label + .item,
+.company + .row {
+  margin-top: 4px;
+}
+
+/* строка, где длинное название переносится под дату */
+.line {
+  margin-top: 2px;
+  font: var(--tape-row);
+}
+
+.line > span {
+  float: right;
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
+.company {
+  margin: 6px 0 0;
+  font: var(--tape-company);
+}
+
+.text {
+  margin: 6px 0 0;
+  font: var(--tape-text);
+  text-transform: none;
+  text-wrap: pretty;
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  font: var(--tape-text);
+  text-transform: none;
+}
+
+.item > :first-child {
+  flex: none;
+  width: var(--item-number);
+  text-align: right;
+}
+
+.item > :last-child {
+  text-wrap: pretty;
+}
+
+.tape-link {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--ink);
+  font: var(--tape-link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--qr-gap);
+  padding: 10px 0 4px;
+}
+
+.contact img {
+  flex: none;
+  width: var(--qr);
+  height: var(--qr);
+}
+
+.contact a,
+.row a {
+  color: var(--ink);
+  text-transform: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--tape-contact);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* иконки нарисованы в клетках 9x9, чёткие в размерах 18, 27 и 36 */
+.icon {
+  width: 27px;
+  height: 27px;
+  fill: currentColor;
+}
+
+@media (max-width: 720px) {
+  .slot {
+    height: 16px;
+    border-radius: 8px;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nav-key {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .tape.feed {
+    animation: none;
+  }
+}

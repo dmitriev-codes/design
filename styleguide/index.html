@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Касса: детали</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="kassa.css">
+  <style>
+    /* разметка самой страницы, к сайту не относится */
+    body {
+      margin: 0;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: var(--panel-width) var(--tape-width);
+      gap: 76px;
+      align-items: start;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 44px var(--side) 96px;
+    }
+
+    .block + .block {
+      margin-top: 56px;
+    }
+
+    .heading {
+      margin: 0 0 16px;
+      font: 600 17px/24px var(--font-text);
+    }
+
+    .note {
+      margin: 16px 0 0;
+      font: 400 15px/22px var(--font-text);
+    }
+
+    .fields {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fields button {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--on);
+      background: var(--color);
+      cursor: pointer;
+    }
+
+    .display + .display {
+      margin-top: 40px;
+    }
+
+    .keys + .keys {
+      margin-top: 32px;
+    }
+
+    .icons {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px 12px;
+    }
+
+    .icons figure,
+    .marks figure {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      font: 400 15px/22px var(--font-text);
+    }
+
+    .marks {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 20px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .marks img {
+      display: block;
+    }
+
+    .slot {
+      margin: 0 -24px -10px;
+    }
+
+    @media (max-width: 1360px) {
+      .page {
+        grid-template-columns: minmax(0, var(--panel-width));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 12px 64px;
+      }
+
+      .icons {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .slot {
+        margin: 0 -8px -8px;
+      }
+    }
+  </style>
+</head>
+<body class="kassa">
+  <main class="page">
+    <div>
+      <section class="block">
+        <h2 class="heading">Поле</h2>
+        <div class="fields">
+          <button style="--color: #0e6b4a" data-field="" aria-label="Зелёное"></button>
+          <button style="--color: #1d1d1b" data-field="black" aria-label="Чёрное"></button>
+          <button style="--color: #f3a6bc" data-field="pink" aria-label="Розовое"></button>
+          <button style="--color: #1747d1" data-field="blue" aria-label="Синее"></button>
+        </div>
+        <p class="note">Цвет поля меняется целиком, зелёное стоит по умолчанию. Текст на розовом чёрный, на остальных белый.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Табло</h2>
+        <div class="display">
+          <p class="display-line m">Распилил старый монолит обработки банковских реестров на&nbsp;несколько микросервисов.</p>
+          <div class="display-source">QIWI Ltd, 2024 – 2026</div>
+        </div>
+        <div class="display">
+          <p class="display-line s">Сделка не&nbsp;теряется и&nbsp;не&nbsp;создается дважды, даже если соседний сервис лежит (идемпотентные обработчики, повторы с&nbsp;растущей паузой, фоновая сверка, оптимистичные блокировки)</p>
+          <div class="display-source">ООО «СКОП», 2026 – сейчас</div>
+        </div>
+        <p class="note">Кегль зависит от длины строки: до 56 знаков 92/85, до 76 знаков 72/66, до 104 знаков 54/50, длиннее 44/40. На телефоне 40/38, 36/34, 31/29 и 27/25. На главной строки меняются раз в 7 секунд, под курсором стоят.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Строка под табло</h2>
+        <div class="status">
+          <span>1 / 6</span>
+          <button class="next">Дальше</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Клавиши</h2>
+        <div class="keys">
+          <a class="key" href="#">Опыт</a>
+          <a class="key" href="#">Резюме</a>
+          <a class="key" href="#">Заметки</a>
+          <a class="key" href="#">Под капотом</a>
+          <a class="key" href="#">Написать</a>
+          <button class="key cut">Оторвать</button>
+        </div>
+        <div class="keys list">
+          <button class="key"><span>ООО «СКОП»</span><small>01.2026 - н. в.</small></button>
+          <button class="key on"><span>QIWI Ltd</span><small>09.2024 - 03.2026</small></button>
+          <button class="key"><span>КФУ</span><small>05.2023 - 09.2024</small></button>
+          <button class="key"><span>Mega Motors</span><small>09.2021 - 05.2023</small></button>
+        </div>
+        <p class="note">Высота 74, в списке и на телефоне 54. Нажатая клавиша опускается на 4 и остаётся чёрной, пока её кусок ленты на виду.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Разделы</h2>
+        <nav class="nav">
+          <a class="nav-key" href="#">Касса</a>
+          <a class="nav-key on" href="#">Опыт</a>
+          <a class="nav-key" href="#">Резюме</a>
+          <a class="nav-key" href="#">Заметки</a>
+          <a class="nav-key" href="#">Под капотом</a>
+          <a class="nav-key" href="#">Написать</a>
+        </nav>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Ссылки</h2>
+        <div class="links">
+          <a class="link" href="#">GitHub</a>
+          <a class="link" href="#">GitLab</a>
+          <a class="link" href="#">LinkedIn</a>
+          <a class="link" href="#">Telegram</a>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Иконки</h2>
+        <div class="icons">
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg><figcaption>arrow-down</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM1 4h7v1h-7zM3 5h1v1h-1zM4 6h1v1h-1zM5 7h1v1h-1z"/></svg><figcaption>arrow-left</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h1v1h-1zM4 2h1v1h-1zM5 3h1v1h-1zM1 4h7v1h-7zM5 5h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1z"/></svg><figcaption>arrow-right</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h5v1h-5zM6 2h2v1h-2zM5 3h1v1h-1zM7 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM1 7h1v1h-1z"/></svg><figcaption>arrow-up-right</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM6 0h1v1h-1zM0 1h9v1h-9zM0 2h9v1h-9zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h2v1h-2zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM2 6h2v1h-2zM5 6h2v1h-2zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM0 8h9v1h-9z"/></svg><figcaption>calendar</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 2h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1z"/></svg><figcaption>check</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM2 8h5v1h-5z"/></svg><figcaption>clock</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/></svg><figcaption>close</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1z"/></svg><figcaption>code</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h6v1h-6zM3 1h1v1h-1zM8 1h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM0 3h6v1h-6zM8 3h1v1h-1zM0 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM5 5h4v1h-4zM0 6h1v1h-1zM5 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1zM0 8h6v1h-6z"/></svg><figcaption>copy</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM3 4h3v1h-3zM4 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM1 8h7v1h-7z"/></svg><figcaption>download</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h5v1h-5zM1 1h1v1h-1zM5 1h2v1h-2zM1 2h1v1h-1zM6 2h2v1h-2zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM3 6h3v1h-3zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM1 8h7v1h-7z"/></svg><figcaption>file</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h9v1h-9zM0 2h2v1h-2zM7 2h2v1h-2zM0 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h9v1h-9z"/></svg><figcaption>mail</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h5v1h-5zM2 1h1v1h-1zM6 1h1v1h-1zM0 2h9v1h-9zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM0 5h9v1h-9zM2 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM2 8h5v1h-5z"/></svg><figcaption>printer</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1h-3zM6 0h3v1h-3zM0 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM0 2h3v1h-3zM6 2h3v1h-3zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM0 6h3v1h-3zM5 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM0 8h3v1h-3zM5 8h1v1h-1zM7 8h1v1h-1z"/></svg><figcaption>qr</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h7v1h-7zM1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM3 2h3v1h-3zM7 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM4 7h1v1h-1zM6 7h2v1h-2zM1 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1z"/></svg><figcaption>receipt</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h9v1h-9zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h9v1h-9z"/></svg><figcaption>terminal</figcaption></figure>
+        </div>
+        <p class="note">Клетка 9x9, штрих в одну клетку, как у букв на чеке. Цвет берут от текста.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="heading">Знак</h2>
+        <div class="marks">
+          <figure><img src="../icons/favicon.svg" width="16" height="16" alt="">16</figure>
+          <figure><img src="../icons/favicon.svg" width="32" height="32" alt="">32</figure>
+          <figure><img src="../icons/favicon.svg" width="48" height="48" alt="">48</figure>
+          <figure><img src="../icons/icon.svg" width="96" height="96" alt="">96 и больше</figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="block">
+      <h2 class="heading">Лента</h2>
+      <div class="slot"></div>
+      <div class="tape">
+        <div class="tape-paper">
+          <section class="piece head">
+            <div>
+              <h1 class="wordmark">senss</h1>
+              <div class="name">Данил Дмитриев</div>
+              <div class="role">Python-разработчик</div>
+              <div class="rule"></div>
+              <div class="row"><span>Кассовый чек</span><span>приход</span></div>
+              <div class="row"><span>23.12.2026</span><span>16:30</span></div>
+              <div class="rule"></div>
+              <div class="line"><span>01.2026 - н. в.</span>ООО «СКОП»</div>
+              <div class="line"><span>09.2024 - 03.2026</span>QIWI Ltd</div>
+              <div class="line"><span>05.2023 - 09.2024</span>Центр цифровых трансформаций ФГАОУ ВО КФУ</div>
+              <div class="line"><span>09.2021 - 05.2023</span>Mega Motors</div>
+              <div class="rule"></div>
+              <div class="row total"><span>Итог</span><span>5 лет 4 месяца</span></div>
+              <div class="rule"></div>
+              <div class="row"><span>AGORA HACK 2022</span><span>2 место</span></div>
+              <div class="rule"></div>
+            </div>
+          </section>
+          <section class="piece">
+            <div>
+              <div class="row head"><span>2/4</span><span>1 год 7 мес</span></div>
+              <h2 class="company">QIWI Ltd</h2>
+              <div class="row"><span>Python-разработчик</span></div>
+              <div class="row"><span>09.2024 - 03.2026</span></div>
+              <div class="row"><span>Москва</span><span><a href="https://jobs.qiwi.com">jobs.qiwi.com</a></span></div>
+              <div class="rule"></div>
+              <div class="row label"><span>Проект</span></div>
+              <p class="text">Облачная платформа группы QIWI для&nbsp;расчетов и&nbsp;платежей в&nbsp;ЖКХ: 2&nbsp;млн лицевых счетов, 108&nbsp;городов, 78&nbsp;регионов, миллионы счетов. Управляющие компании, поставщики ресурсов и&nbsp;расчетные центры ведут в&nbsp;ней начисления, жители передают показания и&nbsp;платят онлайн, деньги распределяются по&nbsp;поставщикам, платежи фискализируются по&nbsp;<span class="nowrap">54-ФЗ</span>. Моя часть - платежи: шлюз, сверки с&nbsp;банками, хранилище начислений, публичный API. Около 10&nbsp;сервисов разных поколений, команда 7&nbsp;человек.</p>
+              <div class="rule"></div>
+              <div class="row label"><span>Обязанности и достижения</span><span>7</span></div>
+              <div class="item"><span>1</span><span>Распилил старый монолит обработки банковских реестров на&nbsp;несколько микросервисов. Ушли лишние операции и&nbsp;вызовы систем, которые давно никто не&nbsp;поддерживал, файлы переехали в&nbsp;MinIO, появились тесты</span></div>
+              <div class="item"><span>2</span><span>Сделал платежный агрегатор устойчивым к&nbsp;сбоям провайдеров: ошибка на&nbsp;их&nbsp;стороне больше не&nbsp;роняет сервис, после 5xx соединение восстанавливается само</span></div>
+              <div class="item"><span>3</span><span>Вывел в&nbsp;шлюз эквайринг <span class="nowrap">Т-Банка</span> и&nbsp;НКО «Твои платежи» с&nbsp;3DS и&nbsp;токенизацией, следующая оплата проходит без&nbsp;ввода карты. В&nbsp;публичный API добавил СБП и&nbsp;данные для&nbsp;чеков</span></div>
+              <div class="item"><span>4</span><span>Свел деньги с&nbsp;банками: нашел расхождения в&nbsp;комиссиях, исправил алгоритм расчета и&nbsp;закрыл его&nbsp;тестами, выгрузки по&nbsp;картам и&nbsp;СБП поставил на&nbsp;расписание</span></div>
+              <div class="item"><span>5</span><span>Построил общий <span class="nowrap">кеш-сервис</span> с&nbsp;ограничением частоты запросов, им пользуются остальные сервисы платформы</span></div>
+              <div class="item"><span>6</span><span>Запустил сервис заказов для&nbsp;маркетплейса услуг ЖКХ: жизненный цикл заказа, лимиты, вебхуки исполнителям, фоновые задачи, метрики</span></div>
+              <div class="item"><span>7</span><span>Держал прод: релизы пяти сервисов, ревью кода, разбор инцидентов по&nbsp;логам и&nbsp;хотфиксы</span></div>
+              <div class="rule"></div>
+              <div class="row label"><span>Технологии</span></div>
+              <p class="text">Python, FastAPI, Django&nbsp;4/5, DRF, asyncio, asyncpg, SQLAlchemy&nbsp;2, Alembic, Celery, RabbitMQ, Redis, PostgreSQL, MySQL, MinIO (S3), Pandas, Pytest, Docker, GitLab CI</p>
+              <div class="rule double"></div>
+            </div>
+          </section>
+          <section class="piece">
+            <div>
+              <div class="row head"><span>Написать</span></div>
+              <div class="contact"><img src="../img/qr-telegram.svg" alt="QR-код: t.me/dmitriev_work"><a href="https://t.me/dmitriev_work">@dmitriev_work</a></div>
+              <div class="row"><span>Почта</span><span><a href="mailto:work.danil.dmitriev@gmail.com">work.danil.dmitriev@gmail.com</a></span></div>
+              <div class="rule"></div>
+              <a class="tape-link" href="#">Резюме целиком</a>
+            </div>
+          </section>
+        </div>
+        <div class="teeth down"></div>
+      </div>
+      <p class="note">Бумага 468, на телефоне 366. Шапка печатается 1,5 секунды, остальные куски 0,8. Клавиша «Оторвать» выше печатает шапку заново.</p>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.fields button').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.documentElement.dataset.field = button.dataset.field;
+      });
+    });
+
+    document.querySelector('.key.cut').addEventListener('click', () => {
+      const head = document.querySelector('.piece.head');
+      head.style.animation = 'none';
+      head.offsetHeight;
+      head.style.animation = '';
+    });
+  </script>
+</body>
+</html>

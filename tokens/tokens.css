@@ -1,0 +1,121 @@
+/* значения сняты с макетов: компьютер 1440x900 и телефон 390x844.
+   между ними макетов нет, граница 720px условная */
+
+:root {
+  /* поле, на котором лежит чек */
+  --field: #0e6b4a;
+  --on: #fff;
+
+  --paper: #fcfcfa;
+  --ink: #000;
+  --key-edge: rgba(0, 0, 0, .38);
+  --paper-shadow: drop-shadow(0 18px 24px rgba(0, 0, 0, .28));
+
+  --font-receipt: 'Kassa Zero', 'Handjet', 'Courier New', monospace;
+  --font-text: 'Golos Text', system-ui, sans-serif;
+
+  /* сетка экрана 1440x900 */
+  --side: 72px;
+  --panel-width: 664px;
+  --printer-left: 812px;
+  --printer-width: 564px;
+
+  /* лента */
+  --tape-width: 468px;
+  --tape-pad: 30px;
+  --tape-row: 500 24px/28px var(--font-receipt);
+  --tape-title: 700 26px/30px var(--font-receipt);
+  --tape-text: 500 24px/27px var(--font-receipt);
+  --tape-company: 700 34px/36px var(--font-receipt);
+  --tape-total: 700 40px/46px var(--font-receipt);
+  --tape-name: 700 30px/34px var(--font-receipt);
+  --tape-link: 500 26px/30px var(--font-receipt);
+  --tape-contact: 700 32px/36px var(--font-receipt);
+  --wordmark: 500 168px/150px var(--font-receipt);
+  --wordmark-top: 18px;
+  --wordmark-small: 500 104px/93px var(--font-receipt);
+  --wordmark-small-top: 14px;
+  --item-number: 30px;
+  --qr: 150px;
+  --qr-gap: 22px;
+  --rule: 2px dashed var(--ink);
+  --tooth-width: 13px;
+  --tooth-height: 9px;
+
+  /* табло */
+  --display-xl: 500 92px/85px var(--font-receipt);
+  --display-l: 500 72px/66px var(--font-receipt);
+  --display-m: 500 54px/50px var(--font-receipt);
+  --display-s: 500 44px/40px var(--font-receipt);
+  --display-source: 400 18px/26px var(--font-text);
+  --display-gap: 18px;
+  --status: 500 26px/30px var(--font-receipt);
+  --next-font: 700 30px/32px var(--font-receipt);
+  --next-height: 56px;
+
+  /* клавиши */
+  --key-height: 74px;
+  --key-font: 700 30px/32px var(--font-receipt);
+  --key-pad: 18px;
+  --key-gap: 14px;
+  --key-travel: 4px;
+  --nav-key-height: 48px;
+  --nav-key-font: 700 22px/24px var(--font-receipt);
+  --nav-key-pad: 12px;
+  --link-font: 400 17px/24px var(--font-text);
+  --link-gap: 28px;
+
+  /* печать идёт рывками, как у принтера */
+  --print: .8s steps(14);
+  --print-head: 1.5s steps(26);
+  --print-step: .22s steps(3);
+  --feed: .42s steps(7);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --paper-shadow: drop-shadow(0 10px 14px rgba(0, 0, 0, .28));
+
+    --side: 16px;
+
+    --tape-width: 366px;
+    --tape-pad: 22px;
+    --tape-row: 500 22px/26px var(--font-receipt);
+    --tape-title: 700 24px/28px var(--font-receipt);
+    --tape-text: 500 22px/25px var(--font-receipt);
+    --tape-company: 700 30px/32px var(--font-receipt);
+    --tape-total: 700 32px/37px var(--font-receipt);
+    --tape-name: 700 28px/31px var(--font-receipt);
+    --tape-link: 500 24px/28px var(--font-receipt);
+    --tape-contact: 700 28px/32px var(--font-receipt);
+    --wordmark: 500 118px/105px var(--font-receipt);
+    --wordmark-small: 500 73px/65px var(--font-receipt);
+    --item-number: 26px;
+    --qr: 132px;
+    --qr-gap: 16px;
+
+    --display-xl: 500 40px/38px var(--font-receipt);
+    --display-l: 500 36px/34px var(--font-receipt);
+    --display-m: 500 31px/29px var(--font-receipt);
+    --display-s: 500 27px/25px var(--font-receipt);
+    --display-source: 400 15px/23px var(--font-text);
+    --display-gap: 12px;
+    --status: 500 24px/28px var(--font-receipt);
+    --next-font: 700 26px/32px var(--font-receipt);
+    --next-height: 48px;
+
+    --key-height: 54px;
+    --key-font: 700 21px/20px var(--font-receipt);
+    --key-pad: 10px;
+    --key-gap: 8px;
+    --nav-key-font: 700 20px/20px var(--font-receipt);
+    --nav-key-pad: 6px;
+    --link-font: 400 15px/24px var(--font-text);
+    --link-gap: 20px;
+  }
+}
+
+/* другие цвета поля */
+[data-field='black'] { --field: #1d1d1b; --on: #fff; }
+[data-field='pink'] { --field: #f3a6bc; --on: #000; }
+[data-field='blue'] { --field: #1747d1; --on: #fff; }
