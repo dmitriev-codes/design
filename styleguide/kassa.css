@@ -170,6 +170,31 @@
   color: var(--field);
 }
 
+/* язык: одна клавиша в шапке сразу за адресом сайта, нажатие переключает RU и EN, текущий залит */
+.lang {
+  display: flex;
+  gap: 2px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 2px solid var(--on);
+  background: none;
+  color: var(--on);
+  font: var(--nav-key-font);
+  cursor: pointer;
+}
+
+.lang span {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.lang .on {
+  background: var(--on);
+  color: var(--field);
+}
+
 .links {
   display: flex;
   gap: var(--link-gap);
