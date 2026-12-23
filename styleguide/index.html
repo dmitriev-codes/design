@@ -180,6 +180,12 @@
       </section>
 
       <section class="block">
+        <h2 class="heading">Язык</h2>
+        <button class="lang" lang="en" aria-label="Switch to English"><span class="on">RU</span><span>EN</span></button>
+        <p class="note">Стоит в шапке сразу за адресом сайта, на всех экранах. Текущий язык залит, нажатие переключает на другой. Высота 44, на телефоне тоже. Сначала язык берётся из браузера, выбор клавишей запоминается.</p>
+      </section>
+
+      <section class="block">
         <h2 class="heading">Ссылки</h2>
         <div class="links">
           <a class="link" href="#">GitHub</a>
@@ -295,6 +301,14 @@
       button.addEventListener('click', () => {
         document.documentElement.dataset.field = button.dataset.field;
       });
+    });
+
+    document.querySelector('.lang').addEventListener('click', (event) => {
+      const [ru, en] = event.currentTarget.children;
+      ru.classList.toggle('on');
+      en.classList.toggle('on');
+      event.currentTarget.lang = ru.classList.contains('on') ? 'en' : 'ru';
+      event.currentTarget.ariaLabel = ru.classList.contains('on') ? 'Switch to English' : 'Переключить на русский';
     });
 
     document.querySelector('.key.cut').addEventListener('click', () => {
