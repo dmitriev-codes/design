@@ -70,6 +70,16 @@
   --print-head: 1.5s steps(26);
   --print-step: .22s steps(3);
   --feed: .42s steps(7);
+
+  /* схема телефона 320–1023 px */
+  --phone-head: 80px;
+  --phone-strip: 36px;
+  --phone-key: 48px;
+  --phone-key-side: 40px;
+  --phone-receipt-gap: 12px;
+  --phone-paper-min: 200px;
+  --tablet-column: 560px;
+  --phone-key-font-min: 16px;
 }
 
 @media (max-width: 720px) {
