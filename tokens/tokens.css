@@ -85,6 +85,9 @@
   --phone-key-font-small: 700 18px/20px var(--font-receipt);
   --phone-key-pad: 10px;
   --phone-slot-over: 6px;
+  /* тень на бумаге над щелью и скругление корпуса под щелью */
+  --phone-slot-shade: 16px;
+  --phone-dock-radius: 10px;
   /* телефон на боку: шапка в одну строку и отступы панели */
   --phone-head-side: 52px;
   --phone-dock-pad-side: 8px;
