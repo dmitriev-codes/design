@@ -70,6 +70,27 @@
   --print-head: 1.5s steps(26);
   --print-step: .22s steps(3);
   --feed: .42s steps(7);
+
+  /* схема телефона 320–1023 px */
+  --phone-head: 80px;
+  --phone-strip: 36px;
+  --phone-key: 48px;
+  --phone-key-side: 40px;
+  --phone-receipt-gap: 12px;
+  --phone-paper-min: 200px;
+  --tablet-column: 560px;
+  --phone-key-font-min: 16px;
+  --phone-side: 16px;
+  --phone-key-font: 700 21px/20px var(--font-receipt);
+  --phone-key-font-small: 700 18px/20px var(--font-receipt);
+  --phone-key-pad: 10px;
+  --phone-slot-over: 6px;
+  /* тень на бумаге над щелью и скругление корпуса под щелью */
+  --phone-slot-shade: 16px;
+  --phone-dock-radius: 10px;
+  /* телефон на боку: шапка в одну строку и отступы панели */
+  --phone-head-side: 52px;
+  --phone-dock-pad-side: 8px;
 }
 
 @media (max-width: 720px) {
